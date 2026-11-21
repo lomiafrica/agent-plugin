@@ -42,7 +42,7 @@ Shareable invoice-style link instead of a session: `lomi_payment_links` `action=
 
 1. Connect `https://mcp.lomi.africa/mcp/guest` with no headers.
 2. Call `lomi_register_agent` (the session adopts a sandbox `lomi_prov_*` key).
-3. `lomi_provision` `action=create_account` with `body: { email, full_name, terms_accepted_at, terms_version }` (no password). Send the returned `claim_url` to the human: they set their own password there. Then `upload_document`, `complete`, `api_keys`. Poll `status` for `human_claimed`.
+3. `lomi_provision` `action=create_account` with `body: { email, full_name, terms_accepted_at, terms_version }` (no password). The human receives a claim link by email and sets their own password (`claim_delivery: email`; claim links are never returned to you). Then `upload_document`, `complete`, `api_keys`. Poll `status` for `human_claimed`.
 4. When `api_keys` (or `complete`) returns a `lomi_sk_test_*` key, the same session gains the merchant tools (`lomi_checkout`, `lomi_webhooks`, ...) and the server sends `notifications/tools/list_changed`. Refresh the tool list; do not reconnect. Everything is TEST mode.
 5. Live money still needs `lomi_provision` `action=request_live` and human approval at https://dashboard.lomi.africa/connect/go-live. Live keys are shown in the dashboard only.
 
